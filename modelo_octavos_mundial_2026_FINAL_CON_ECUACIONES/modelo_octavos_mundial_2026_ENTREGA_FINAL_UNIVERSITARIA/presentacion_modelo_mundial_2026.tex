@@ -1,0 +1,40 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\title{Modelo predictivo para octavos de final del Mundial FIFA 2026}
+\author{Trabajo individual}
+\date{2026}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Objetivo}
+Estimar marcadores probables, probabilidades de resultado y candidatos a clasificar a cuartos de final en los partidos de octavos del Mundial FIFA 2026.
+\end{frame}
+
+\begin{frame}{Metodología}
+\begin{itemize}
+    \item Regresión de Poisson para estimar goles esperados.
+    \item Simulación Monte Carlo para probabilidades de marcador y resultado.
+    \item Regresión logística multinomial como modelo complementario.
+    \item Cálculo de probabilidad de clasificación a cuartos.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Regla de clasificación}
+\[
+P(Clasifica) = P(Gana\ en\ 90') + \frac{P(Empate\ en\ 90')}{2}
+\]
+\end{frame}
+
+\begin{frame}{Archivos principales}
+\begin{itemize}
+    \item data/dataset\_modelo\_train\_ready\_1993.csv
+    \item data/dataset\_octavos\_2026\_para\_predecir.csv
+    \item outputs/prediccion\_octavos\_a\_cuartos.csv
+    \item outputs/clasificados\_cuartos.csv
+    \item outputs/top10\_marcadores\_octavos.csv
+\end{itemize}
+\end{frame}
+
+\end{document}

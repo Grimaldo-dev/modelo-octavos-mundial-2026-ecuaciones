@@ -1,0 +1,84 @@
+INSTRUCCIONES DE EJECUCIÓN
+==========================
+
+Este proyecto incluye los archivos de datos necesarios dentro de la carpeta data/.
+La ejecución completa permite entrenar el modelo y generar las predicciones de los partidos de octavos de final del Mundial FIFA 2026.
+
+ARCHIVOS DE DATOS
+-----------------
+
+1. data/dataset_modelo_train_ready_1993.csv
+   - Archivo histórico de entrenamiento.
+   - Contiene partidos anteriores, goles reales, ranking FIFA, Elo, forma reciente,
+     goles recientes, condición neutral y otras variables.
+   - Se utiliza para entrenar los modelos Poisson y el modelo logístico complementario.
+
+2. data/dataset_octavos_2026_para_predecir.csv
+   - Archivo de predicción para octavos de final.
+   - Contiene los ocho cruces de octavos.
+   - No se utiliza para entrenar; se utiliza para aplicar el modelo y generar predicciones.
+
+3. data/dataset_fixture_2026_para_predecir_FINAL.csv
+   - Fixture inicial de grupos conservado como referencia del proyecto.
+   - No corresponde a la salida principal de esta etapa, ya que la entrega se enfoca en octavos.
+
+EJECUCIÓN LOCAL
+---------------
+
+1. Instalar dependencias:
+
+   pip install -r requirements.txt
+
+2. Ejecutar el flujo completo:
+
+   python 01_construir_data_modelo.py
+   python 02_entrenar_predecir_modelos.py
+   python 09_actualizar_fixtures_modelo_eliminatorias.py
+   python 08_predecir_cuartos.py
+   python 10_ver_metricas_modelos.py
+
+3. Revisar los resultados generados en la carpeta outputs/.
+
+EJECUCIÓN RÁPIDA
+----------------
+
+Para generar únicamente la predicción de octavos:
+
+   python 08_predecir_cuartos.py
+
+El script carga los modelos existentes desde la carpeta models/. Si no se encuentran modelos guardados, el entrenamiento se realiza automáticamente con:
+
+   data/dataset_modelo_train_ready_1993.csv
+
+Después se predicen los octavos usando:
+
+   data/dataset_octavos_2026_para_predecir.csv
+
+EJECUCIÓN EN GOOGLE COLAB
+-------------------------
+
+Para ejecutar en Google Colab se recomienda conservar la estructura del proyecto. Los archivos mínimos necesarios son:
+
+   MODELO_COPA_2026_OCTAVOS.ipynb
+   utils_modelo.py
+   data/dataset_modelo_train_ready_1993.csv
+   data/dataset_octavos_2026_para_predecir.csv
+
+El primer CSV se usa para entrenar el modelo. El segundo CSV se usa para predecir los partidos de octavos de final.
+
+ARCHIVOS DE SALIDA PRINCIPALES
+------------------------------
+
+   outputs/prediccion_octavos_a_cuartos.csv
+   outputs/predicciones_octavos_mundial_2026.csv
+   outputs/clasificados_cuartos.csv
+   outputs/clasificados_cuartos_mundial_2026.csv
+   outputs/top10_marcadores_octavos.csv
+   outputs/panel_octavos_marcadores.png
+   outputs/resumen_metricas_modelos.csv
+   outputs/panel_metricas_modelos.png
+
+RESUMEN DEL FLUJO
+-----------------
+
+Datos históricos -> entrenamiento del modelo -> fixture de octavos -> predicción -> clasificados estimados a cuartos.

@@ -1,0 +1,2 @@
+Modelo principal seleccionado: Poisson + Monte Carlo
+Justificación: permite estimar goles esperados y transformar esos lambdas en probabilidades de marcador, victoria, empate y clasificación.
